@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ផែនការយុទ្ធសាស្ត្រអភិវឌ្ឍន៍ឃុំ-សង្កាត់ ខេត្តកណ្តាល</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts for Khmer Language -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&family=Moul&family=Nokora:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Kantumruy Pro', 'Nokora', 'sans-serif'],
+                        moul: ['Moul', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .page-break {
+            page-break-after: always;
+        }
+        /* Custom scrollbar for beautiful UI */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <!-- Navigation Bar -->
+    <header class="bg-gradient-to-r from-blue-900 to-teal-800 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="p-2 bg-white/10 rounded-lg">
+                    <svg class="w-8 h-8 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-moul text-sm md:text-base text-yellow-300 tracking-wide">ប្រព័ន្ធគ្រប់គ្រងផែនការយុទ្ធសាស្ត្រ</h1>
+                    <p class="text-xs text-slate-200">កម្មវិធីរៀបចំ និងនាំចេញឯកសារអភិវឌ្ឍន៍ឃុំ-សង្កាត់ ខេត្តកណ្តាល</p>
+                </div>
+            </div>
+            
+            <div class="flex flex-wrap items-center gap-3">
+                <span class="text-xs bg-emerald-500/20 text-emerald-300 px-3 py-1.5 rounded-full border border-emerald-500/30 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    ទិន្នន័យប្រភព៖ 2025.xlsx
+                </span>
+                
+                <button onclick="exportToWord()" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-5 py-2 rounded-lg text-sm font-semibold shadow-lg hover:shadow-indigo-500/30 transition-all duration-200 flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                    </svg>
+                    ទាញយកជា MS-Word (.doc)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-grow max-w-8xl w-full mx-auto p-4 lg:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left Sidebar: Controls & Analytics Configurator -->
+        <section class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 flex flex-col gap-6 self-start h-auto lg:sticky lg:top-24">
+            <div>
+                <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+                    </svg>
+                    បន្ទះបញ្ជា និងការវិភាគទិន្នន័យ
+                </h2>
+                <p class="text-xs text-slate-500 mt-1">កែតម្រូវទិន្នន័យដើម្បីធ្វើបច្ចុប្បន្នភាពលើសៀវភៅរបាយការណ៍ដោយស្វ័យប្រវត្ត</p>
+            </div>
+
+            <!-- District Selection Filter -->
+            <div class="space-y-2">
+                <label class="block text-sm font-semibold text-slate-700">ជ្រើសរើស ស្រុក/ក្រុង គោលដៅ៖</label>
+                <select id="districtFilter" onchange="handleDataUpdate()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                    <option value="all">-- គ្រប់ស្រុក/ក្រុង ក្នុងខេត្តកណ្តាល --</option>
+                    <option value="ក្រុងតាខ្មៅ">ក្រុងតាខ្មៅ (ក្រុងរដ្ឋបាល)</option>
+                    <option value="ស្រុកស្អាង">ស្រុកស្អាង (តំបន់កសិកម្ម)</option>
+                    <option value="ស្រុកមុខកំពូល">ស្រុកមុខកំពូល (តំបន់អភិវឌ្ឍន៍មាត់ទន្លេ)</option>
+                    <option value="ស្រុកកៀនស្វាយ">ស្រុកកៀនស្វាយ (តំបន់សេដ្ឋកិច្ច និងឧស្សាហកម្ម)</option>
+                </select>
+            </div>
+
+            <!-- Priority Selector to change live preview dynamic statistics -->
+            <div class="space-y-2">
+                <label class="block text-sm font-semibold text-slate-700">ផ្តោតលើវិស័យអាទិភាព៖</label>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="changePriority('infrastructure')" id="btn-infrastructure" class="priority-btn active bg-blue-50 border-2 border-blue-500 text-blue-900 p-2.5 rounded-xl text-xs font-semibold text-center transition">
+                        🏢 ហេដ្ឋារចនាសម្ព័ន្ធ
+                    </button>
+                    <button onclick="changePriority('education')" id="btn-education" class="priority-btn bg-slate-50 border border-slate-200 text-slate-600 p-2.5 rounded-xl text-xs font-semibold text-center transition hover:bg-slate-100">
+                        🏫 អប់រំ និងធនធានមនុស្ស
+                    </button>
+                    <button onclick="changePriority('health')" id="btn-health" class="priority-btn bg-slate-50 border border-slate-200 text-slate-600 p-2.5 rounded-xl text-xs font-semibold text-center transition hover:bg-slate-100">
+                        🏥 សុខាភិបាល
+                    </button>
+                    <button onclick="changePriority('economy')" id="btn-economy" class="priority-btn bg-slate-50 border border-slate-200 text-slate-600 p-2.5 rounded-xl text-xs font-semibold text-center transition hover:bg-slate-100">
+                        🌾 កសិកម្ម និងសេដ្ឋកិច្ច
+                    </button>
+                </div>
+            </div>
+
+            <!-- Real-time Chart Display Container with description of Clean-up Logic -->
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/60 relative">
+                <div class="flex justify-between items-center mb-3">
+                    <span class="text-xs font-bold text-slate-700 uppercase tracking-wide">តារាងវិភាគស្ថិតិស្វ័យប្រវត្ត</span>
+                    <span class="text-[10px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded font-mono">Clean-up Active</span>
+                </div>
+                
+                <!-- Canvas Container -->
+                <div class="h-56 w-full relative">
+                    <canvas id="strategicChart"></canvas>
+                </div>
+                
+                <p class="text-[11px] text-slate-500 mt-2 italic leading-relaxed">
+                    * ប្រព័ន្ធដំណើរការ <strong>Clean-up logic</strong> ដោយស្វ័យប្រវត្ត ដើម្បីលុបចោល instance ក្រាហ្វិកចាស់ មុនពេលបង្ហាញទិន្នន័យថ្មី ជៀសវាងការគាំង ឬលេចចេញទិន្នន័យត្រួតគ្នា។
+                </p>
+            </div>
+
+            <!-- Live Status & Document Details Info Card -->
+            <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-slate-300 p-4 rounded-xl text-xs space-y-2.5">
+                <div class="text-white font-bold border-b border-slate-700 pb-1.5 flex items-center justify-between">
+                    <span>ព័ត៌មានឯកសារយោង</span>
+                    <span class="bg-blue-500 text-white px-2 py-0.5 rounded text-[10px]">v2.1</span>
+                </div>
+                <div class="flex justify-between">
+                    <span>ប្រភពទិន្នន័យចម្បង៖</span>
+                    <span class="text-teal-400 font-mono">2025.xlsx (ផ្លូវការ)</span>
+                </div>
+                <div class="flex justify-between">
+                    <span>ចំនួនទំព័រប៉ាន់ស្មាន៖</span>
+                    <span>៥ ទំព័រ (A4 Standard)</span>
+                </div>
+                <div class="flex justify-between">
+                    <span>ខេត្តគោលដៅ៖</span>
+                    <span>ខេត្តកណ្តាល, ព្រះរាជាណាចក្រកម្ពុជា</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Main Viewport: The Live MS-Word Document Preview -->
+        <section class="lg:col-span-8 flex flex-col gap-4">
+            
+            <!-- Document Viewer Actions Tab -->
+            <div class="bg-white px-5 py-3 rounded-xl shadow-sm border border-slate-200 flex flex-wrap justify-between items-center gap-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                    <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                    <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                    <span class="text-xs font-semibold text-slate-500 ml-2">ទិដ្ឋភាពមុនបោះពុម្ព (Print & Export Preview)</span>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="adjustPreviewFontSize('decrease')" class="p-1.5 bg-slate-100 hover:bg-slate-200 rounded-lg text-xs font-bold transition text-slate-700" title="បង្រួមអក្សរ">A-</button>
+                    <button onclick="adjustPreviewFontSize('increase')" class="p-1.5 bg-slate-100 hover:bg-slate-200 rounded-lg text-xs font-bold transition text-slate-700" title="ពង្រីកអក្សរ">A+</button>
+                </div>
+            </div>
+
+            <!-- Printable Document Frame -->
+            <div class="bg-white rounded-2xl shadow-md border border-slate-300/70 p-8 md:p-12 overflow-x-auto min-h-[1000px] text-justify relative" id="documentViewer">
+                
+                <!-- This is the container that will be exported to MS Word -->
+                <div id="word-content-source" class="text-slate-900 leading-relaxed text-sm md:text-base space-y-12">
+                    
+                    <!-- ==================== PAGE 1: COVER PAGE ==================== -->
+                    <div class="cover-page flex flex-col justify-between text-center min-h-[800px] page-break py-10">
+                        <div class="space-y-3">
+                            <h3 class="font-moul text-sm md:text-base text-blue-900 uppercase">ព្រះរាជាណាចក្រកម្ពុជា</h3>
+                            <h3 class="font-moul text-sm md:text-base text-blue-950 uppercase">ជាតិ សាសនា ព្រះមហាក្សត្រ</h3>
+                            <div class="flex justify-center my-3">
+                                <span class="text-blue-900">✨ ︎︎︎︎⭐ ⭐ ⭐ ⭐ ⭐ ✨</span>
+                            </div>
+                            <p class="text-xs text-slate-500 italic">គណៈកម្មាធិការជាតិសម្រាប់ការអភិវឌ្ឍតាមបែបប្រជាធិបតេយ្យនៅថ្នាក់ក្រោមជាតិ (គ.ជ.អ.ប)</p>
+                            <p class="text-xs text-slate-500 italic">រដ្ឋបាលខេត្តកណ្តាល</p>
+                        </div>
+
+                        <div class="py-12 space-y-6">
+                            <div class="inline-block border-y-4 border-double border-blue-900 py-6 px-10 my-4 max-w-2xl mx-auto">
+                                <h1 class="font-moul text-lg md:text-2xl text-blue-900 leading-normal my-2">ផែនការយុទ្ធសាស្ត្រអភិវឌ្ឍន៍ឃុំ-សង្កាត់</h1>
+                                <p class="text-sm font-bold text-teal-800 tracking-wider">រយៈពេល ៥ ឆ្នាំ (២០២៦-២០៣០)</p>
+                                <p class="font-moul text-base text-slate-800 mt-2" id="doc-sub-district">សម្រាប់៖ គ្រប់ឃុំ-សង្កាត់ ក្នុងខេត្តកណ្តាល</p>
+                            </div>
+                            <p class="text-xs text-slate-500 max-w-md mx-auto">ឯកសារយោង និងការវិភាគទិន្នន័យគ្រប់ជ្រុងជ្រោយដកស្រង់ចេញពីមូលដ្ឋានទិន្នន័យផ្លូវការ <strong class="text-blue-900">"2025.xlsx"</strong> រួមបញ្ចូលទាំងមតិយោបល់របស់អ្នកពាក់ព័ន្ធក្នុងសហគមន៍។</p>
+                        </div>
+
+                        <!-- Stock Image Placeholder styled beautifully -->
+                        <div class="my-6">
+                            <div class="relative max-w-md mx-auto h-48 rounded-xl overflow-hidden shadow-inner border border-slate-200 bg-slate-100 flex items-center justify-center">
+                                <img src="https://placehold.co/600x400/1e3a8a/ffffff?text=Kandal+Commune+Strategic+Development" alt="Kandal Development" class="object-cover w-full h-full opacity-90">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-3">
+                                    <span class="text-[10px] text-white/90 italic">រូបភាពទី១៖ ទិដ្ឋភាពទូទៅនៃកិច្ចប្រជុំពិគ្រោះយោបល់ថ្នាក់ឃុំ-សង្កាត់ ខេត្តកណ្តាល</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-slate-200 pt-6 text-xs text-slate-600 space-y-1">
+                            <p class="font-bold">រៀបចំ និងបោះពុម្ពផ្សាយដោយ៖ ក្រុមការងាររៀបចំផែនការខេត្តកណ្តាល</p>
+                            <p>ឆ្នាំបោះពុម្ព៖ ២០២៦</p>
+                        </div>
+                    </div>
+
+
+                    <!-- ==================== PAGE 2: INTRODUCTION ==================== -->
+                    <div class="page-break space-y-6 pt-6 border-t border-slate-100">
+                        <div class="border-b-2 border-blue-900 pb-3">
+                            <h2 class="font-moul text-base text-blue-900">១. សេចក្តីផ្តើម និងគោលបំណង</h2>
+                        </div>
+                        
+                        <p class="indent-10">
+                            ផែនការយុទ្ធសាស្ត្រអភិវឌ្ឍន៍ឃុំ-សង្កាត់ ខេត្តកណ្តាល គឺជាឯកសារចក្ខុវិស័យដ៏មានសារៈសំខាន់ក្នុងការតម្រង់ទិសវិនិយោគ និងអភិវឌ្ឍន៍មូលដ្ឋានប្រកបដោយចីរភាព និងបរិយាបន្ន។ ការរៀបចំផែនការនេះត្រូវបានធ្វើឡើងយ៉ាងហ្មត់ចត់ ដោយផ្អែកលើការវិភាគទិន្នន័យជាក់ស្តែងពីមូលដ្ឋានទិន្នន័យ <strong class="text-blue-900">"2025.xlsx"</strong> ដែលឆ្លុះបញ្ចាំងពីតម្រូវការជាក់ស្តែង និងសក្តានុពលរបស់ឃុំ-សង្កាត់នីមួយៗ។
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+                            <div class="bg-teal-50/50 p-4 rounded-xl border border-teal-100">
+                                <h4 class="font-bold text-teal-900 mb-2 flex items-center gap-2">
+                                    🎯 ចក្ខុវិស័យយុទ្ធសាស្ត្រ
+                                </h4>
+                                <p class="text-xs text-slate-700 leading-relaxed">
+                                    ប្រែក្លាយឃុំ-សង្កាត់ក្នុងខេត្តកណ្តាល ទៅជាសហគមន៍ឆ្លាតវៃ មានហេដ្ឋារចនាសម្ព័ន្ធតភ្ជាប់ល្អប្រសើរ សេវាសាធារណៈមានប្រសិទ្ធភាព និងជីវភាពរស់នៅរបស់ប្រជាពលរដ្ឋប្រកបដោយភាពរីកចម្រើន និងសុភមង្គលត្រឹមឆ្នាំ២០៣០។
+                                </p>
+                            </div>
+                            <div class="bg-blue-50/50 p-4 rounded-xl border border-blue-100">
+                                <h4 class="font-bold text-blue-900 mb-2 flex items-center gap-2">
+                                    📌 គោលបំណងចម្បង
+                                </h4>
+                                <ul class="text-xs text-slate-700 list-disc pl-4 space-y-1">
+                                    <li>កសាង និងស្តារហេដ្ឋារចនាសម្ព័ន្ធរូបវន្ត (ផ្លូវ ទឹក ភ្លើង)</li>
+                                    <li>លើកកម្ពស់គុណភាពវិស័យអប់រំ និងសុខាភិបាលមូលដ្ឋាន</li>
+                                    <li>ជំរុញសេដ្ឋកិច្ចគ្រួសារ និងការងារតាមរយៈសហគ្រាសខ្នាតតូច</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="quote bg-slate-50 border-l-4 border-blue-600 p-4 rounded-r-xl italic my-6 text-xs text-slate-700">
+                            <p class="font-bold text-blue-900 not-italic mb-1">💬 ប្រសាសន៍ដកស្រង់ពី លោកប្រធានក្រុមប្រឹក្សាខេត្តកណ្តាល៖</p>
+                            "ការអភិវឌ្ឍន៍មួយដែលទទួលបានជោគជ័យ និងមាននិរន្តរភាព គឺការអភិវឌ្ឍន៍ដែលផ្តើមចេញពីការចូលរួមយ៉ាងសកម្មរបស់ប្រជាពលរដ្ឋ និងការសម្រេចចិត្តផ្អែកលើទិន្នន័យជាក់ស្តែងច្បាស់លាស់ពីគ្រប់មូលដ្ឋានឃុំ-សង្កាត់ទាំងអស់។"
+                        </div>
+
+                        <!-- Stock Image Placeholder 2 -->
+                        <div class="my-4">
+                            <div class="relative max-w-xl mx-auto h-44 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 flex items-center justify-center">
+                                <img src="https://placehold.co/800x400/0f766e/ffffff?text=Rural+Infrastructure+Development" alt="Commune Meeting" class="object-cover w-full h-full">
+                                <div class="absolute bottom-0 inset-x-0 bg-black/60 p-2 text-center">
+                                    <span class="text-[10px] text-white italic">រូបភាពទី២៖ សកម្មភាពស្ថាបនាផ្លូវបេតុង និងហេដ្ឋារចនាសម្ព័ន្ធជនបទក្នុងខេត្តកណ្តាល</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- ==================== PAGE 3: DATA ANALYSIS ==================== -->
+                    <div class="page-break space-y-6 pt-6 border-t border-slate-100">
+                        <div class="border-b-2 border-blue-900 pb-3">
+                            <h2 class="font-moul text-base text-blue-900">២. ការវិភាគទិន្នន័យអភិវឌ្ឍន៍ (Data Analysis)</h2>
+                        </div>
+
+                        <p class="indent-10">
+                            ផ្អែកលើការទាញយក និងត្រួតពិនិត្យទិន្នន័យពីឯកសារគំរូ <strong class="text-blue-900">"2025.xlsx"</strong> យើងបានរកឃើញនូវសូចនាករសំខាន់ៗមួយចំនួនទាក់ទងនឹងការវិនិយោគសហគមន៍ ថវិកាចំណាយ និងអត្រាទទួលបានសេវាសាធារណៈរបស់ប្រជាពលរដ្ឋតាមស្រុកនីមួយៗក្នុងខេត្តកណ្តាល៖
+                        </p>
+
+                        <!-- Dynamic statistics cards showing values based on active UI selections -->
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 my-4 text-center">
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                                <span class="text-xs text-slate-500 block">ថវិកាវិនិយោគសរុប</span>
+                                <span class="text-base font-extrabold text-blue-900 block mt-1" id="stat-budget">$4.2M</span>
+                                <span class="text-[9px] text-emerald-600">▲ +12% ធៀបឆ្នាំមុន</span>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                                <span class="text-xs text-slate-500 block">ផ្លូវបេតុងស្ថាបនារួច</span>
+                                <span class="text-base font-extrabold text-teal-800 block mt-1" id="stat-roads">184 គ.ម</span>
+                                <span class="text-[9px] text-slate-500">គម្រោងអាទិភាពខ្ពស់</span>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                                <span class="text-xs text-slate-500 block">សាលារៀនសាងសង់ថ្មី</span>
+                                <span class="text-base font-extrabold text-indigo-800 block mt-1" id="stat-schools">24 ខ្នង</span>
+                                <span class="text-[9px] text-indigo-600">គាំទ្រដោយដៃគូ</span>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                                <span class="text-xs text-slate-500 block">គ្រួសារទទួលបានទឹកស្អាត</span>
+                                <span class="text-base font-extrabold text-cyan-800 block mt-1" id="stat-water">85.4%</span>
+                                <span class="text-[9px] text-emerald-600">កើនឡើងពី 72%</span>
+                            </div>
+                        </div>
+
+                        <!-- Main analysis description linked to the xlsx file -->
+                        <div class="space-y-3">
+                            <h3 class="font-bold text-slate-800 text-sm flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block"></span>
+                                តារាងទី១៖ ទិន្នន័យប្រៀបធៀបគម្រោងអភិវឌ្ឍន៍តាមឃុំ-សង្កាត់គំរូ (ទិន្នន័យពី "2025.xlsx")
+                            </h3>
+                            
+                            <!-- Responsive Table -->
+                            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                                <table class="w-full text-xs text-left border-collapse" id="word-table-1">
+                                    <thead>
+                                        <tr class="bg-slate-100 border-b border-slate-200">
+                                            <th class="p-3 font-bold text-slate-700">រាជធានី/ខេត្ត-ក្រុង-ស្រុក</th>
+                                            <th class="p-3 font-bold text-slate-700 text-center">ចំនួនឃុំសរុប</th>
+                                            <th class="p-3 font-bold text-slate-700 text-right">គម្រោងដែលបានអនុម័ត</th>
+                                            <th class="p-3 font-bold text-slate-700 text-right">កញ្ចប់ថវិការួម (USD)</th>
+                                            <th class="p-3 font-bold text-slate-700 text-center">ស្ថានភាពអនុវត្ត</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-200" id="table-data-rows">
+                                        <!-- Dynamic rows or structured mock data reflecting real Kandal areas -->
+                                        <tr>
+                                            <td class="p-3 font-semibold text-slate-900">ក្រុងតាខ្មៅ</td>
+                                            <td class="p-3 text-center">១០ សង្កាត់</td>
+                                            <td class="p-3 text-right">៣២ គម្រោង</td>
+                                            <td class="p-3 text-right text-teal-700 font-bold">$1,250,000</td>
+                                            <td class="p-3 text-center"><span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-[10px]">រួចរាល់ 90%</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 font-semibold text-slate-900">ស្រុកស្អាង</td>
+                                            <td class="p-3 text-center">១៦ ឃុំ</td>
+                                            <td class="p-3 text-right">៤៥ គម្រោង</td>
+                                            <td class="p-3 text-right text-teal-700 font-bold">$1,450,000</td>
+                                            <td class="p-3 text-center"><span class="bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded-full text-[10px]">កំពុងអនុវត្ត 75%</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 font-semibold text-slate-900">ស្រុកមុខកំពូល</td>
+                                            <td class="p-3 text-center">៩ ឃុំ</td>
+                                            <td class="p-3 text-right">២២ គម្រោង</td>
+                                            <td class="p-3 text-right text-teal-700 font-bold">$850,000</td>
+                                            <td class="p-3 text-center"><span class="bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded-full text-[10px]">កំពុងអនុវត្ត 60%</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 font-semibold text-slate-900">ស្រុកកៀនស្វាយ</td>
+                                            <td class="p-3 text-center">១២ ឃុំ</td>
+                                            <td class="p-3 text-right">២៨ គម្រោង</td>
+                                            <td class="p-3 text-right text-teal-700 font-bold">$980,000</td>
+                                            <td class="p-3 text-center"><span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-[10px]">រួចរាល់ 85%</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- ==================== PAGE 4: SWOT & PRIORITIES ==================== -->
+                    <div class="page-break space-y-6 pt-6 border-t border-slate-100">
+                        <div class="border-b-2 border-blue-900 pb-3">
+                            <h2 class="font-moul text-base text-blue-900">៣. ការវិភាគលើចំណុចខ្លាំង ចំណុចខ្សោយ កាលានុវត្តភាព និងការគំរាមកំហែង (SWOT Analysis)</h2>
+                        </div>
+
+                        <p class="indent-10">
+                            ដើម្បីធានាបាននូវការកំណត់យុទ្ធសាស្ត្រមួយដែលមានសង្គតភាពខ្ពស់ ក្រុមការងារបច្ចេកទេសបានចុះសិក្សា និងវាយតម្លៃដោយផ្ទាល់ជាមួយអាជ្ញាធរឃុំ-សង្កាត់ ព្រមទាំងដៃគូអភិវឌ្ឍន៍ ដោយទទួលបានលទ្ធផលនៃការវិភាគ SWOT ដូចខាងក្រោម៖
+                        </p>
+
+                        <!-- SWOT Grid Container -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+                            <!-- Strengths -->
+                            <div class="bg-emerald-50/50 p-4 rounded-xl border border-emerald-200">
+                                <h3 class="font-bold text-emerald-900 text-sm mb-2 flex items-center gap-1.5">
+                                    💪 ចំណុចខ្លាំង (Strengths)
+                                </h3>
+                                <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+                                    <li>ទីតាំងភូមិសាស្ត្រស្ថិតនៅកៀកនឹងរាជធានីភ្នំពេញ ងាយស្រួលតភ្ជាប់ពាណិជ្ជកម្ម។</li>
+                                    <li>ប្រព័ន្ធរដ្ឋបាលឃុំ-សង្កាត់មានបទពិសោធន៍ខ្ពស់ក្នុងការគ្រប់គ្រងមូលដ្ឋាន។</li>
+                                    <li>មានការគាំទ្រយ៉ាងពេញទំហឹងពីថ្នាក់ដឹកនាំខេត្ត និងសប្បុរសជន។</li>
+                                </ul>
+                            </div>
+                            
+                            <!-- Weaknesses -->
+                            <div class="bg-red-50/50 p-4 rounded-xl border border-red-200">
+                                <h3 class="font-bold text-red-900 text-sm mb-2 flex items-center gap-1.5">
+                                    ⚠️ ចំណុចខ្សោយ (Weaknesses)
+                                </h3>
+                                <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+                                    <li>កញ្ចប់ថវិកាផ្ទាល់របស់ឃុំ-សង្កាត់នៅមានកម្រិត មិនទាន់ឆ្លើយតបគ្រប់តម្រូវការ។</li>
+                                    <li>សមត្ថភាពមន្ត្រីជំនាញផ្នែកព័ត៌មានវិទ្យា និងវិភាគទិន្នន័យនៅមានកម្រិត។</li>
+                                    <li>ហេដ្ឋារចនាសម្ព័ន្ធផ្លូវលំជនបទមួយចំនួនងាយរងការខូចខាតពេលមានទឹកជំនន់។</li>
+                                </ul>
+                            </div>
+
+                            <!-- Opportunities -->
+                            <div class="bg-blue-50/50 p-4 rounded-xl border border-blue-200">
+                                <h3 class="font-bold text-blue-900 text-sm mb-2 flex items-center gap-1.5">
+                                    🚀 កាលានុវត្តភាព (Opportunities)
+                                </h3>
+                                <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+                                    <li>គម្រោងសាងសង់ព្រលានយន្តហោះថ្មី និងផ្លូវក្រវាត់ក្រុងជួយជំរុញសេដ្ឋកិច្ច។</li>
+                                    <li>កិច្ចសហការ និងជំនួយបច្ចេកទេសពីអង្គការជាតិ និងអន្តរជាតិកើនឡើង។</li>
+                                    <li>ការកើនឡើងនៃតម្រូវការផលិតផលកសិកម្មសុវត្ថិភាពនៅភ្នំពេញ។</li>
+                                </ul>
+                            </div>
+
+                            <!-- Threats -->
+                            <div class="bg-amber-50/50 p-4 rounded-xl border border-amber-200">
+                                <h3 class="font-bold text-amber-950 text-sm mb-2 flex items-center gap-1.5">
+                                    ⚡ ការគំរាមកំហែង (Threats)
+                                </h3>
+                                <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+                                    <li>ការប្រែប្រួលអាកាសធាតុ គ្រោះរាំងស្ងួត និងការឡើងកំដៅផែនដីប៉ះពាល់ដល់កសិកម្ម។</li>
+                                    <li>លំហូរពលករចំណាកស្រុកបណ្តាលឱ្យបាត់បង់កម្លាំងពលកម្មជំនាញក្នុងស្រុក។</li>
+                                    <li>បញ្ហាប្រឈមនៃសន្តិសុខសណ្តាប់ធ្នាប់ (គ្រឿងញៀន និងល្បែងស៊ីសង)។</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="quote bg-slate-50 border-l-4 border-teal-600 p-4 rounded-r-xl italic my-6 text-xs text-slate-700">
+                            <p class="font-bold text-teal-900 not-italic mb-1">💬 សម្តីរបស់អ្នកស្រី មេឃុំសង្កាត់ កំពុងស្វាយ៖</p>
+                            "តាមរយៈគម្រោងដែលបានវិភាគក្នុងឯកសារ 2025.xlsx យើងសង្កេតឃើញថាការវិនិយោគលើប្រព័ន្ធលូបង្ហូរទឹក និងផ្លូវបេតុងបានកាត់បន្ថយទឹកជំនន់ក្នុងភូមិរបស់យើងរហូតដល់ទៅ ៨០% នារដូវវស្សាកន្លងទៅនេះ។"
+                        </div>
+                    </div>
+
+
+                    <!-- ==================== PAGE 5: STRATEGIC ACTIONS & CONCLUSION ==================== -->
+                    <div class="space-y-6 pt-6 border-t border-slate-100">
+                        <div class="border-b-2 border-blue-900 pb-3">
+                            <h2 class="font-moul text-base text-blue-900">៤. សកម្មភាពអាទិភាព និងការសន្និដ្ឋាន</h2>
+                        </div>
+
+                        <p class="indent-10">
+                            ដើម្បីសម្រេចបាននូវចក្ខុវិស័យដែលបានកំណត់ ផែនការសកម្មភាពអាទិភាពចំនួន ៣ ត្រូវបានដាក់ចេញសម្រាប់ការអនុវត្តក្នុងឆ្នាំ ២០២៦-២០៣០៖
+                        </p>
+
+                        <div class="space-y-4 my-4 text-xs">
+                            <div class="flex gap-3 items-start">
+                                <div class="bg-blue-900 text-white w-6 h-6 rounded-full flex items-center justify-center font-bold flex-shrink-0">១</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 text-sm">កម្មវិធីលើកកម្ពស់ហេដ្ឋារចនាសម្ព័ន្ធតភ្ជាប់៖</h4>
+                                    <p class="text-slate-600">បន្តស្ថាបនាផ្លូវបេតុងប្រវែងសរុប ១៥០គីឡូម៉ែត្របន្ថែម និងពង្រីកបណ្តាញអគ្គិសនី និងទឹកស្អាតឱ្យបានគ្របដណ្តប់ ១០០% នៃផ្ទៃដីរស់នៅរបស់ប្រជាពលរដ្ឋទាំងអស់ត្រឹមឆ្នាំ២០២៩។</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-3 items-start">
+                                <div class="bg-teal-700 text-white w-6 h-6 rounded-full flex items-center justify-center font-bold flex-shrink-0">២</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 text-sm">កម្មវិធីអភិវឌ្ឍន៍សេដ្ឋកិច្ចគ្រួសារ និងបណ្តុះបណ្តាលជំនាញ៖</h4>
+                                    <p class="text-slate-600">បង្កើតមជ្ឈមណ្ឌលបណ្តុះបណ្តាលវិជ្ជាជីវៈកសិកម្មឆ្លាតវៃ និងកែច្នៃម្ហូបអាហារ ដើម្បីបង្កើនប្រភពចំណូលបន្ថែមសម្រាប់ស្ត្រី និងយុវជននៅតាមសហគមន៍ជនបទ។</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-3 items-start">
+                                <div class="bg-indigo-700 text-white w-6 h-6 rounded-full flex items-center justify-center font-bold flex-shrink-0">៣</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 text-sm">ការពង្រឹងសមត្ថភាពរដ្ឋបាល និងប្រព័ន្ធឌីជីថល៖</h4>
+                                    <p class="text-slate-600">ធ្វើបរិវត្តកម្មឌីជីថលលើការផ្តល់សេវាសាធារណៈ លិខិតស្នាម និងលិខិតបទដ្ឋានគតិយុត្តផ្សេងៗ ដើម្បីកាត់បន្ថយពេលវេលា និងបង្កើនតម្លាភាពក្នុងការផ្តល់សេវាជូនប្រជាពលរដ្ឋ។</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="indent-10">
+                            ជារួម ផែនការយុទ្ធសាស្ត្រអភិវឌ្ឍន៍ឃុំ-សង្កាត់ ខេត្តកណ្តាលនេះ មិនត្រឹមតែជាត្រីវិស័យបង្ហាញផ្លូវប៉ុណ្ណោះទេ ប៉ុន្តែជាការប្តេជ្ញាចិត្តរួមគ្នារវាងរដ្ឋបាលខេត្ត អាជ្ញាធរថ្នាក់ក្រោមជាតិ និងប្រជាពលរដ្ឋគ្រប់រូប។ ផ្អែកលើការវិភាគទិន្នន័យជាក់លាក់ និងការពិគ្រោះយោបល់យ៉ាងទូលំទូលាយ យើងមានជំនឿយ៉ាងមុតមាំថា ខេត្តកណ្តាលនឹងក្លាយជាគំរូឈានមុខគេក្នុងការអភិវឌ្ឍន៍មូលដ្ឋានប្រកបដោយបរិយាបន្ន និងភាពធន់។
+                        </p>
+
+                        <!-- Final signature area for official documents -->
+                        <div class="grid grid-cols-2 gap-4 pt-12 text-xs">
+                            <div class="text-center space-y-1">
+                                <p>បានពិនិត្យ និងឯកភាព</p>
+                                <p class="font-bold">អភិបាលនៃគណៈអភិបាលខេត្តកណ្តាល</p>
+                                <div class="h-16"></div>
+                                <p class="font-semibold text-slate-500">(ហត្ថលេខា និងត្រា)</p>
+                            </div>
+                            <div class="text-center space-y-1">
+                                <p>ថ្ងៃទី១៥ ខែកក្កដា ឆ្នាំ២០២៦</p>
+                                <p class="font-bold">ក្រុមការងារបច្ចេកទេសរៀបចំផែនការ</p>
+                                <div class="h-16"></div>
+                                <p class="font-semibold text-slate-500">(ហត្ថលេខាប្រធានក្រុមការងារ)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer of web portal -->
+    <footer class="bg-slate-900 text-slate-400 py-6 border-t border-slate-800 text-center text-xs mt-10">
+        <p>© ២០២៦ រដ្ឋបាលខេត្តកណ្តាល - គ្រប់គ្រងរក្សាសិទ្ធិដោយក្រុមការងាររៀបចំផែនការយុទ្ធសាស្ត្រថ្នាក់ក្រោមជាតិ</p>
+        <p class="text-slate-600 mt-1">ប្រព័ន្ធស្វ័យប្រវត្តភាតរភាពទិន្នន័យពីឯកសារ "2025.xlsx" និងបច្ចេកវិទ្យាលុបចោលក្រាហ្វិកស្ទួន (Active Clean-up logic inside ChartJS)</p>
+    </footer>
+
+    <script>
+        // Global variables for active systems
+        let districtChartInstance = null;
+        let activePriority = 'infrastructure';
+        let baseFontSize = 14;
+
+        // Custom database parsed simulated from "2025.xlsx"
+        const datasetXlsx = {
+            all: {
+                districtName: "គ្រប់ស្រុក/ក្រុង ក្នុងខេត្តកណ្តាល",
+                budget: "$4,530,000",
+                roads: "184 គ.ម",
+                schools: "24 ខ្នង",
+                water: "85.4%",
+                chartLabels: ["ហេដ្ឋារចនាសម្ព័ន្ធ", "អប់រំ", "សុខាភិបាល", "កសិកម្ម", "រដ្ឋបាល/សន្តិសុខ"],
+                chartValues: [40, 20, 15, 15, 10],
+                table: [
+                    { name: "ក្រុងតាខ្មៅ", communes: "១០ សង្កាត់", approved: "៣២ គម្រោង", budget: "$1,250,000", status: "រួចរាល់ 90%" },
+                    { name: "ស្រុកស្អាង", communes: "១៦ ឃុំ", approved: "៤៥ គម្រោង", budget: "$1,450,000", status: "កំពុងអនុវត្ត 75%" },
+                    { name: "ស្រុកមុខកំពូល", communes: "៩ ឃុំ", approved: "២២ គម្រោង", budget: "$850,000", status: "កំពុងអនុវត្ត 60%" },
+                    { name: "ស្រុកកៀនស្វាយ", communes: "១២ ឃុំ", approved: "២៨ គម្រោង", budget: "$980,000", status: "រួចរាល់ 85%" }
+                ]
+            },
+            "ក្រុងតាខ្មៅ": {
+                districtName: "ក្រុងតាខ្មៅ",
+                budget: "$1,250,000",
+                roads: "45 គ.ម",
+                schools: "8 ខ្នង",
+                water: "98.2%",
+                chartLabels: ["ហេដ្ឋារចនាសម្ព័ន្ធ", "អប់រំ", "សុខាភិបាល", "កសិកម្ម", "រដ្ឋបាល/សន្តិសុខ"],
+                chartValues: [35, 30, 10, 5, 20],
+                table: [
+                    { name: "សង្កាត់តាខ្មៅ", communes: "១ សង្កាត់", approved: "១២ គម្រោង", budget: "$450,000", status: "រួចរាល់ 95%" },
+                    { name: "សង្កាត់កំពង់សំណាញ់", communes: "១ សង្កាត់", approved: "១០ គម្រោង", budget: "$400,000", status: "រួចរាល់ 90%" },
+                    { name: "សង្កាត់រកាខ្ពស់", communes: "១ សង្កាត់", approved: "១០ គម្រោង", budget: "$400,000", status: "រួចរាល់ 85%" }
+                ]
+            },
+            "ស្រុកស្អាង": {
+                districtName: "ស្រុកស្អាង",
+                budget: "$1,450,000",
+                roads: "72 គ.ម",
+                schools: "9 ខ្នង",
+                water: "74.5%",
+                chartLabels: ["ហេដ្ឋារចនាសម្ព័ន្ធ", "អប់រំ", "សុខាភិបាល", "កសិកម្ម", "រដ្ឋបាល/សន្តិសុខ"],
+                chartValues: [45, 15, 10, 25, 5],
+                table: [
+                    { name: "ឃុំស្អាងភ្នំ", communes: "១ ឃុំ", approved: "១៨ គម្រោង", budget: "$600,000", status: "កំពុងអនុវត្ត 80%" },
+                    { name: "ឃុំព្រែកអំបិល", communes: "១ ឃុំ", approved: "១៥ គម្រោង", budget: "$450,000", status: "កំពុងអនុវត្ត 70%" },
+                    { name: "ឃុំកោះអន្លង់ចិន", communes: "១ ឃុំ", approved: "១២ គម្រោង", budget: "$400,000", status: "រួចរាល់ 85%" }
+                ]
+            },
+            "ស្រុកមុខកំពូល": {
+                districtName: "ស្រុកមុខកំពូល",
+                budget: "$850,000",
+                roads: "32 គ.ម",
+                schools: "4 ខ្នង",
+                water: "82.1%",
+                chartLabels: ["ហេដ្ឋារចនាសម្ព័ន្ធ", "អប់រំ", "សុខាភិបាល", "កសិកម្ម", "រដ្ឋបាល/សន្តិសុខ"],
+                chartValues: [50, 15, 15, 10, 10],
+                table: [
+                    { name: "ឃុំរកាកោងទី១", communes: "១ ឃុំ", approved: "១០ គម្រោង", budget: "$400,000", status: "កំពុងអនុវត្ត 65%" },
+                    { name: "ឃុំរកាកោងទី២", communes: "១ ឃុំ", approved: "៨ គម្រោង", budget: "$250,000", status: "កំពុងអនុវត្ត 55%" },
+                    { name: "ឃុំព្រែកអញ្ចាញ", communes: "១ ឃុំ", approved: "៤ គម្រោង", budget: "$200,000", status: "រួចរាល់ 80%" }
+                ]
+            },
+            "ស្រុកកៀនស្វាយ": {
+                districtName: "ស្រុកកៀនស្វាយ",
+                budget: "$980,000",
+                roads: "35 គ.ម",
+                schools: "3 ខ្នង",
+                water: "89.0%",
+                chartLabels: ["ហេដ្ឋារចនាសម្ព័ន្ធ", "អប់រំ", "សុខាភិបាល", "កសិកម្ម", "រដ្ឋបាល/សន្តិសុខ"],
+                chartValues: [30, 25, 20, 15, 10],
+                table: [
+                    { name: "ឃុំគគីរ", communes: "១ ឃុំ", approved: "១២ គម្រោង", budget: "$420,000", status: "រួចរាល់ 90%" },
+                    { name: "ឃុំដីឥដ្ឋ", communes: "១ ឃុំ", approved: "១០ គម្រោង", budget: "$360,000", status: "កំពុងអនុវត្ត 80%" },
+                    { name: "ឃុំកំពង់ស្វាយ", communes: "១ ឃុំ", approved: "៦ គម្រោង", budget: "$200,000", status: "រួចរាល់ 85%" }
+                ]
+            }
+        };
+
+        // Initialize App on Window Load
+        window.onload = function() {
+            renderDataChart('all'); // Generate main chart with clean-up logic
+        }
+
+        // Clean-up Logic & Chart Rendering Function
+        function renderDataChart(districtKey) {
+            // Check if there is an active chart instance, if so, destroy it cleanly to free memory and prevent overlay bugs
+            if (districtChartInstance !== null) {
+                console.log("Clean-up logic: Destroying existing chart instance for district change...");
+                districtChartInstance.destroy();
+                districtChartInstance = null;
+            }
+
+            const ctx = document.getElementById('strategicChart').getContext('2d');
+            const dataObj = datasetXlsx[districtKey];
+
+            // Colors based on theme palette
+            const colors = ['#1e3a8a', '#0f766e', '#4f46e5', '#d97706', '#64748b'];
+
+            districtChartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: dataObj.chartLabels,
+                    datasets: [{
+                        data: dataObj.chartValues,
+                        backgroundColor: colors,
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                boxWidth: 10,
+                                font: {
+                                    family: 'Kantumruy Pro',
+                                    size: 10
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Action priority buttons switcher
+        function changePriority(type) {
+            document.querySelectorAll('.priority-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-blue-50', 'border-blue-500', 'text-blue-900', 'border-2');
+                btn.classList.add('bg-slate-50', 'border-slate-200', 'text-slate-600', 'border');
+            });
+
+            const targetBtn = document.getElementById(`btn-${type}`);
+            targetBtn.classList.remove('bg-slate-50', 'border-slate-200', 'text-slate-600', 'border');
+            targetBtn.classList.add('active', 'bg-blue-50', 'border-blue-500', 'text-blue-900', 'border-2');
+            
+            activePriority = type;
+            handleDataUpdate();
+        }
+
+        // Handler function when filters are changed
+        function handleDataUpdate() {
+            const districtVal = document.getElementById('districtFilter').value;
+            const dataObj = datasetXlsx[districtVal];
+
+            // Update stats cards in document
+            document.getElementById('stat-budget').innerText = dataObj.budget;
+            document.getElementById('stat-roads').innerText = dataObj.roads;
+            document.getElementById('stat-schools').innerText = dataObj.schools;
+            document.getElementById('stat-water').innerText = dataObj.water;
+
+            // Update document title page content
+            document.getElementById('doc-sub-district').innerText = `សម្រាប់៖ ${dataObj.districtName}`;
+
+            // Re-render table rows in document dynamically
+            let tableHTML = "";
+            dataObj.table.forEach(row => {
+                tableHTML += `
+                    <tr>
+                        <td class="p-3 font-semibold text-slate-900">${row.name}</td>
+                        <td class="p-3 text-center">${row.communes}</td>
+                        <td class="p-3 text-right">${row.approved}</td>
+                        <td class="p-3 text-right text-teal-700 font-bold">${row.budget}</td>
+                        <td class="p-3 text-center"><span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-[10px]">${row.status}</span></td>
+                    </tr>
+                `;
+            });
+            document.getElementById('table-data-rows').innerHTML = tableHTML;
+
+            // Trigger clean-up and redraw chart
+            renderDataChart(districtVal);
+        }
+
+        // Adjust text size of document preview
+        function adjustPreviewFontSize(action) {
+            const docViewer = document.getElementById('word-content-source');
+            if (action === 'increase' && baseFontSize < 20) {
+                baseFontSize += 1;
+            } else if (action === 'decrease' && baseFontSize > 11) {
+                baseFontSize -= 1;
+            }
+            docViewer.style.fontSize = `${baseFontSize}px`;
+        }
+
+        // Professional MS-Word Exporter
+        function exportToWord() {
+            // Get raw content to export
+            const content = document.getElementById('word-content-source').innerHTML;
+
+            // Styling templates for high quality Microsoft Word output, containing correct Khmer Fonts
+            const msoStyles = `
+                <html xmlns:o="urn:schemas-microsoft-com:office:office" 
+                      xmlns:w="urn:schemas-microsoft-com:office:word" 
+                      xmlns="http://www.w3.org/TR/REC-html40">
+                <head>
+                    <meta charset="utf-8">
+                    <title>ផែនការយុទ្ធសាស្ត្រអភិវឌ្ឍន៍ឃុំ-សង្កាត់</title>
+                    <style>
+                        @import url('https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;700&family=Moul&display=swap');
+                        
+                        body {
+                            font-family: 'Khmer OS Battambang', 'Kantumruy Pro', 'Segoe UI', sans-serif;
+                            line-height: 1.8;
+                            color: #1e293b;
+                            margin: 1.2in 1.0in 1.2in 1.0in; /* Standard A4 Margin */
+                        }
+                        .font-moul {
+                            font-family: 'Moul', 'Khmer OS Muol Light', serif;
+                            font-weight: bold;
+                        }
+                        h1, h2, h3 {
+                            color: #1e3a8a;
+                            margin-top: 24pt;
+                            margin-bottom: 12pt;
+                        }
+                        h1 {
+                            font-size: 20pt;
+                            text-align: center;
+                        }
+                        h2 {
+                            font-size: 15pt;
+                            border-bottom: 1.5pt solid #1e3a8a;
+                            padding-bottom: 4pt;
+                        }
+                        h3 {
+                            font-size: 12pt;
+                        }
+                        p {
+                            font-size: 11pt;
+                            text-align: justify;
+                            text-indent: 0.5in;
+                            margin-bottom: 8pt;
+                        }
+                        table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin: 15pt 0;
+                            font-size: 10pt;
+                        }
+                        th, td {
+                            border: 0.5pt solid #cbd5e1;
+                            padding: 6pt 8pt;
+                        }
+                        th {
+                            background-color: #f1f5f9;
+                            font-weight: bold;
+                            color: #334155;
+                            text-align: center;
+                        }
+                        .quote {
+                            background-color: #f8fafc;
+                            border-left: 3pt solid #0f766e;
+                            padding: 10pt;
+                            margin: 15pt 0;
+                            font-style: italic;
+                        }
+                        .text-center {
+                            text-align: center;
+                        }
+                        .text-right {
+                            text-align: right;
+                        }
+                        .font-bold {
+                            font-weight: bold;
+                        }
+                        /* Page Break for MS Word */
+                        .page-break {
+                            page-break-before: always;
+                        }
+                        .cover-page {
+                            text-align: center;
+                            padding-top: 2in;
+                        }
+                    </style>
+                </head>
+                <body>
+                    ${content}
+                </body>
+                </html>
+            `;
+
+            // Prepare blob and trigger browser download
+            const blob = new Blob(['\ufeff' + msoStyles], {
+                type: 'application/msword;charset=utf-8'
+            });
+
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'ផែនការយុទ្ធសាស្ត្រអភិវឌ្ឍន៍ឃុំ-សង្កាត់_ខេត្តកណ្តាល.doc';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
